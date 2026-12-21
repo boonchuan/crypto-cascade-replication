@@ -6,12 +6,19 @@ Replication package for **"Anatomy of a Crypto Cascade: Minute-Level
 Evidence from the October 2025 Crash"** (Boon Chuan Lim, Independent
 Researcher, Singapore).
 
-All data derive from free, unauthenticated Binance public REST APIs.
+The empirical inputs originate from Binance public REST APIs. Public API
+access is not, by itself, permission to redistribute market data.
 The pipeline implements the deterministic event-construction algorithm
 specified in Appendix A of the paper, the Appendix B sensitivity grid,
 and the VAR / bootstrap / correlation analyses of the revised manuscript.
 
 ## Quick start
+
+Review the applicable [Binance Market Data Terms](https://www.binance.com/en/about-legal/terms-market-data)
+and confirm authorization before retrieving data. Keep the downloaded
+market-data cache local and non-public. For the July 2026 release, use the
+`v1.0` tag rather than the revised `main` branch (v1.1).
+See [Data provenance and licensing](DATA_LICENSE.md).
 
 ```bash
 pip install -r requirements.txt
@@ -49,17 +56,22 @@ python -m src.inference
 - The event-selection algorithm is deterministic; the only stochastic
   components (bootstrap, permutation) use a fixed seed (20251010).
 - Exchange APIs occasionally backfill or correct historical candles.
-  The cached parquet files pin the exact data vintage used; the archived
-  dataset attached to release v1.0 of this repository contains the
-  vintage used in the paper. The original submission's
+  The five cached Parquet files previously attached to release v1.0 are
+  now preserved privately by the author with verified SHA-256 checksums;
+  they are no longer public release attachments. The original submission's
   event count (62, October 2025 vintage, v1.0-era scan) differs from
-  the reconstructed archived vintage; the original vintage was not
-  preserved, so the archived vintage plus MANIFEST.sha256 constitute
-  the reference. See Appendix B of the paper.
-- Baseline specification (3% drawdown, 30-minute window, 6-hour
-  de-overlap) reproduces the paper's reported event count against the
-  archived vintage. `run_grid` prints a note if the event count differs,
-  which would indicate a further API data revision.
+  the reconstructed archived vintage; that earlier vintage was not
+  preserved. The archived vintage and historical manifest remain the
+  reference for the reconstruction. See Appendix B of the paper.
+- The historical v1.0 release records 58 events for the baseline
+  specification (3% drawdown, 30-minute window, 6-hour de-overlap).
+  `run_grid` prints a note if the event count differs. A fresh authorized
+  download may reflect exchange revisions; v1.1 also changes the event
+  definition. Byte-identical public reproduction is not guaranteed.
+- The dense minute-by-minute rolling-correlation CSV is also retained
+  privately. The rolling-correlation summary, event-level statistics,
+  other static research outputs and replication code remain public.
+  The code can regenerate detailed outputs locally using authorized data.
 
 ## Citation
 
@@ -69,7 +81,15 @@ Cryptocurrencies* [details on publication].
 
 ## License
 
-Code: MIT. Data: sourced from Binance public APIs; see exchange terms.
+Code: MIT (original replication code only).
+
+The retained static derived research attachments to release v1.0 are made
+available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/),
+to the extent that the author has rights to license them, with attribution to
+Binance as the underlying market-data source and Boon Chuan Lim as the
+research author. The code license does not extend to Binance source data.
+See [Data provenance and licensing](DATA_LICENSE.md) for asset-level scope,
+source terms, attribution, limitations and data availability.
 
 
 ## Changelog
